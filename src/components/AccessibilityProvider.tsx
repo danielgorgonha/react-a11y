@@ -1,0 +1,13 @@
+'use client'
+
+import { useEffect } from 'react'
+import { axeAccessibilityReporter } from '@/utils/axeAccessibilityReporter'
+
+export function AccessibilityProvider({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    axeAccessibilityReporter()
+  }, [])
+
+  return <>{children}</>
+}
+

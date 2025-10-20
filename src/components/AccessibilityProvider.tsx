@@ -5,7 +5,12 @@ import { axeAccessibilityReporter } from '@/utils/axeAccessibilityReporter'
 
 export function AccessibilityProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    axeAccessibilityReporter()
+    // Aguarda um tick para garantir que está no cliente
+    const timer = setTimeout(() => {
+      axeAccessibilityReporter()
+    }, 100)
+
+    return () => clearTimeout(timer)
   }, [])
 
   return <>{children}</>

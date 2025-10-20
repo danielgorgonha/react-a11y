@@ -103,8 +103,8 @@ export default function Home() {
               </button>
             </Dialog.Trigger>
             <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 bg-black/50" />
-              <Dialog.Content className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white p-8 rounded text-gray-800 max-w-md w-full mx-4">
+              <Dialog.Overlay className="overlay" />
+              <Dialog.Content className="modal">
                 <Dialog.Title className="text-xl font-bold mb-4">
                   Termos de uso
                 </Dialog.Title>
@@ -112,9 +112,7 @@ export default function Home() {
                   Esses são os termos de uso do nosso blog sobre acessibilidade web.
                 </Dialog.Description>
                 <Dialog.Close asChild>
-                  <button 
-                    className="w-full px-5 py-3 bg-purple-500 text-white font-bold rounded hover:bg-purple-600 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2"
-                  >
+                  <button className="closeModalButton">
                     Fechar
                   </button>
                 </Dialog.Close>
